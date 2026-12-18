@@ -1,0 +1,29 @@
+PUTIACNC 0.7.7 – ČESKÁ VERZE
+Automatické sestavení pro Windows přes GitHub Actions
+
+Co je připraveno
+- Český překlad je součástí zdrojového kódu v locales/cs.json.
+- Jazyk Čeština je zaregistrován v aplikaci.
+- Workflow .github/workflows/build-windows-czech.yml sestaví přenosnou Windows verzi.
+- Sestavení probíhá na serverech GitHubu. Na vašem počítači není potřeba instalovat Rust ani Visual Studio Build Tools.
+
+Co je potřeba udělat jednou
+1. Přihlaste se na https://github.com/ a vytvořte nový prázdný repozitář (např. PutiaCNC-Cestina).
+2. Nahrajte do něj obsah této složky projektu. Důležité: nahrajte také skrytou složku .github.
+   Nejjednodušší je vytvořit repozitář a použít webové nahrání souborů; pro větší projekt je pohodlnější GitHub Desktop.
+3. Po nahrání otevřete v repozitáři kartu Actions.
+4. V levém seznamu vyberte „Build Czech Windows version“.
+5. Klikněte na „Run workflow“ a potvrďte spuštění.
+6. Po dokončení otevřete běh workflow a v části Artifacts stáhněte
+   „PutiaCNC-Cestina-Windows“.
+
+Použití
+- Stažený ZIP rozbalte do libovolné složky.
+- Spusťte PutiaCNC.exe.
+- Češtinu vyberte v nastavení programu, pokud se sama nezvolí podle jazyka Windows.
+
+Poznámky
+- Vznikne přenosná verze, bez instalátoru.
+- Workflow vytvoří soubor ke stažení jako artefakt. Nic samo nezveřejňuje jako oficiální vydání.
+- Připravené je sestavení Windows x86_64.
+- První nahrání projektu na GitHub a spuštění workflow musí provést vlastník účtu. Nemám přístup k vašemu GitHub účtu, takže nemohu projekt nahrát ani spustit za vás.
