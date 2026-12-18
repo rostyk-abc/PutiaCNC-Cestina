@@ -1,0 +1,41 @@
+
+name: Build Czech Windows version
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Get source
+        uses: actions/checkout@v6
+
+      - name: Install stable Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build PutiaCNC
+        run: cargo build --release -p putiacnc-gui
+
+      - name: Create portable ZIP
+        run: |
+          VER=$(sed -n 's/^version = "\(.*\)"/\1/p' gui/Cargo.toml | head -1)
+          D="PutiaCNC-$VER-CZ-windows-x86_64"
+          mkdir "$D"
+          cp target/release/putiacnc.exe "$D/PutiaCNC.exe"
+          cp LICENSE THIRD-PARTY-LICENSES.txt README.md "$D/"
+          7z a "$D.zip" "$D"
+
+      - name: Publish downloadable build
+        uses: actions/upload-artifact@v6
+        with:
+          name: PutiaCNC-Cestina-Windows
+          path: PutiaCNC-*-CZ-windows-x86_64.zip
+          if-no-files-found: error
+          retention-days: 30
